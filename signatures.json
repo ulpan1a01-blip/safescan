@@ -1,0 +1,919 @@
+[
+  {
+    "id": "android_package:com.proxy.free",
+    "indicatorType": "android_package",
+    "value": "com.proxy.free",
+    "label": "Proxy Free",
+    "platform": "android",
+    "flags": [
+      "conflict_between_sources"
+    ],
+    "altValues": [
+      {
+        "value": "com.proxy.tree",
+        "source": {
+          "file": "source_2_ocr_copy.txt",
+          "line": 5,
+          "raw": "Proxy Free - com.proxy.tree"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 5,
+        "raw": "Proxy Free — com.proxy.free"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 5,
+        "raw": "Proxy Free - com.proxy.tree"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.netflix.mediaclientxx",
+    "indicatorType": "android_package",
+    "value": "com.netflix.mediaclientxx",
+    "label": "Netflix",
+    "platform": "android",
+    "flags": [
+      "conflict_between_sources"
+    ],
+    "altValues": [
+      {
+        "value": "com.nettlix.mediaclientxx",
+        "source": {
+          "file": "source_2_ocr_copy.txt",
+          "line": 6,
+          "raw": "Netflix - com.nettlix.mediaclientxx"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 6,
+        "raw": "Netflix — com.netflix.mediaclientxx"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 6,
+        "raw": "Netflix - com.nettlix.mediaclientxx"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.android.system.service.optimizer",
+    "indicatorType": "android_package",
+    "value": "com.android.system.service.optimizer",
+    "label": "Snow",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 7,
+        "raw": "Snow — com.android.system.service.optimizer"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 7,
+        "raw": "Snow - com.android.system.service.optimizer"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.proxyall",
+    "indicatorType": "android_package",
+    "value": "com.proxyall",
+    "label": "HG Cheats",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 8,
+        "raw": "HG Cheats — com.proxyall"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 8,
+        "raw": "HG Cheats - com.proxyall"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.spotify.musicx",
+    "indicatorType": "android_package",
+    "value": "com.spotify.musicx",
+    "label": "Spotify",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 9,
+        "raw": "Spotify — com.spotify.musicx"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 9,
+        "raw": "Spotify - com.spotify.musicx"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.nu.roxinho",
+    "indicatorType": "android_package",
+    "value": "com.nu.roxinho",
+    "label": "Nubank Falso",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 10,
+        "raw": "Nubank Falso — com.nu.roxinho"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 10,
+        "raw": "Nubank Falso - com.nu.roxinho"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.nvt.cc",
+    "indicatorType": "android_package",
+    "value": "com.nvt.cc",
+    "label": "Minha Claro MthTeam",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 11,
+        "raw": "Minha Claro MthTeam — com.nvt.cc"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 11,
+        "raw": "Minha Claro MthTeam - com.nvt.cc"
+      }
+    ]
+  },
+  {
+    "id": "android_package:io.gringoxp.proxy.garena.freefire",
+    "indicatorType": "android_package",
+    "value": "io.gringoxp.proxy.garena.freefire",
+    "label": "Gringo",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 12,
+        "raw": "Gringo — io.gringoxp.proxy.garena.freefire"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 12,
+        "raw": "Gringo - io.gringoxp.proxy.garena.freefire"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.android.sellestw",
+    "indicatorType": "android_package",
+    "value": "com.android.sellestw",
+    "label": "Google",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 13,
+        "raw": "Google — com.android.sellestw"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 13,
+        "raw": "Google - com.android.sellestw"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.dripclient.proxy",
+    "indicatorType": "android_package",
+    "value": "com.dripclient.proxy",
+    "label": "Drip",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 14,
+        "raw": "Drip — com.dripclient.proxy"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 14,
+        "raw": "Drip - com.dripclient.proxy"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.mycompany.myapp",
+    "indicatorType": "android_package",
+    "value": "com.mycompany.myapp",
+    "label": "Shopee",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 15,
+        "raw": "Shopee — com.mycompany.myapp"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 15,
+        "raw": "Shopee - com.mycompany.myapp"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.snakeio",
+    "indicatorType": "android_package",
+    "value": "com.snakeio",
+    "label": "Snake IO",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 16,
+        "raw": "Snake IO — com.snakeio"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 16,
+        "raw": "Snake IO - com.snakeio"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.snoopy.proxy",
+    "indicatorType": "android_package",
+    "value": "com.snoopy.proxy",
+    "label": "Snoopy",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 17,
+        "raw": "Snoopy — com.snoopy.proxy"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 17,
+        "raw": "Snoopy - com.snoopy.proxy"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.bard",
+    "indicatorType": "android_package",
+    "value": "com.bard",
+    "label": "Bard",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 18,
+        "raw": "Bard — com.bard"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 18,
+        "raw": "Bard - com.bard"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.lucasqueiroz.fitcal",
+    "indicatorType": "android_package",
+    "value": "com.lucasqueiroz.fitcal",
+    "label": "Fitcal",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 19,
+        "raw": "Fitcal — com.lucasqueiroz.fitcal"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 19,
+        "raw": "Fitcal - com.lucasqueiroz.fitcal"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.mcdo.mcdonaldss",
+    "indicatorType": "android_package",
+    "value": "com.mcdo.mcdonaldss",
+    "label": "McDonald’s",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 20,
+        "raw": "McDonald’s — com.mcdo.mcdonaldss"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 20,
+        "raw": "McDonald's - com.mcdo.mcdonaldss"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.Sx2.Team.Ban",
+    "indicatorType": "android_package",
+    "value": "com.Sx2.Team.Ban",
+    "label": "Sx2 Team Ban",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 21,
+        "raw": "Sx2 Team Ban — com.Sx2.Team.Ban"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 21,
+        "raw": "Sx2 Team Ban - com.Sx2. Team.Ban"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.mycompany.proxyv32",
+    "indicatorType": "android_package",
+    "value": "com.mycompany.proxyv32",
+    "label": "MyCompany v32",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 22,
+        "raw": "MyCompany v32 — com.mycompany.proxyv32"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 22,
+        "raw": "MyCompany v32 - com.mycompany.proxyv32"
+      }
+    ]
+  },
+  {
+    "id": "android_package:Prf.Cheats",
+    "indicatorType": "android_package",
+    "value": "Prf.Cheats",
+    "label": "PRF Cheats",
+    "platform": "android",
+    "flags": [
+      "nonstandard_format"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 23,
+        "raw": "PRF Cheats — Prf.Cheats"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 23,
+        "raw": "PRF Cheats - Prf.Cheats"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.c4dev.ofc",
+    "indicatorType": "android_package",
+    "value": "com.c4dev.ofc",
+    "label": "Cashxiter",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 24,
+        "raw": "Cashxiter — com.c4dev.ofc"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 24,
+        "raw": "Cashxiter - com.c4dev.ofc"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.my.newproject7",
+    "indicatorType": "android_package",
+    "value": "com.my.newproject7",
+    "label": "PayPal",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 25,
+        "raw": "PayPal — com.my.newproject7"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 25,
+        "raw": "PayPal - com.my.newproject7"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.openai.chatgptx",
+    "indicatorType": "android_package",
+    "value": "com.openai.chatgptx",
+    "label": "ChatGPTX",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 26,
+        "raw": "ChatGPTX — com.openai.chatgptx"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 26,
+        "raw": "ChatGPTX - com.openai.chatgptx"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.sylvaz.app",
+    "indicatorType": "android_package",
+    "value": "com.sylvaz.app",
+    "label": "Caixa",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 27,
+        "raw": "Caixa — com.sylvaz.app"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 27,
+        "raw": "Caixa - com.sylvaz.app"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.vortex.seller",
+    "indicatorType": "android_package",
+    "value": "com.vortex.seller",
+    "label": "Vortex Seller",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 28,
+        "raw": "Vortex Seller — com.vortex.seller"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 28,
+        "raw": "Vortex Seller - com.vortex.seller"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.aincrad.proxy",
+    "indicatorType": "android_package",
+    "value": "com.aincrad.proxy",
+    "label": "Aincrad",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 29,
+        "raw": "Aincrad — com.aincrad.proxy"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 29,
+        "raw": "Aincrad - com.aincrad.proxy"
+      }
+    ]
+  },
+  {
+    "id": "android_package:br.com.intermediumx",
+    "indicatorType": "android_package",
+    "value": "br.com.intermediumx",
+    "label": "Inter",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 30,
+        "raw": "Inter — br.com.intermediumx"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 30,
+        "raw": "Inter - br.com.intermediumx"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.proxyff.app",
+    "indicatorType": "android_package",
+    "value": "com.proxyff.app",
+    "label": "Proxy FF",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 31,
+        "raw": "Proxy FF — com.proxyff.app"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 31,
+        "raw": "Proxy FF - com.proxyff.app"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.pornhub",
+    "indicatorType": "android_package",
+    "value": "com.pornhub",
+    "label": "MthTeam",
+    "platform": "android",
+    "flags": [
+      "conflict_between_sources"
+    ],
+    "altValues": [
+      {
+        "value": "com.mthteam",
+        "source": {
+          "file": "source_2_ocr_copy.txt",
+          "line": 32,
+          "raw": "MthTeam - com.mthteam"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 32,
+        "raw": "MthTeam — com.pornhub"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 32,
+        "raw": "MthTeam - com.mthteam"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.mthteam.app",
+    "indicatorType": "android_package",
+    "value": "com.mthteam.app",
+    "label": "MthTeam App",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 33,
+        "raw": "MthTeam App — com.mthteam.app"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 33,
+        "raw": "MthTeam App - com.mthteam.app"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.proxy.regeditstore",
+    "indicatorType": "android_package",
+    "value": "com.proxy.regeditstore",
+    "label": "Regedit Store",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 34,
+        "raw": "Regedit Store — com.proxy.regeditstore"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 34,
+        "raw": "Regedit Store - com.proxy.regeditstore"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.calculadora.calc",
+    "indicatorType": "android_package",
+    "value": "com.calculadora.calc",
+    "label": "Calculadora",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 35,
+        "raw": "Calculadora — com.calculadora.calc"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 35,
+        "raw": "Calculadora - com.calculadora.calc"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.killuatasty",
+    "indicatorType": "android_package",
+    "value": "com.killuatasty",
+    "label": "Killuatasty",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 36,
+        "raw": "Killuatasty — com.killuatasty"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 36,
+        "raw": "Killuatasty - com.killuatasty"
+      }
+    ]
+  },
+  {
+    "id": "android_package:android.settings.com",
+    "indicatorType": "android_package",
+    "value": "android.settings.com",
+    "label": "Android Settings",
+    "platform": "android",
+    "flags": [
+      "nonstandard_format"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 37,
+        "raw": "Android Settings — android.settings.com"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 37,
+        "raw": "Android Settings - android.settings.com"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.cubanproxy.app",
+    "indicatorType": "android_package",
+    "value": "com.cubanproxy.app",
+    "label": "Cuban Proxy",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 38,
+        "raw": "Cuban Proxy — com.cubanproxy.app"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 38,
+        "raw": "Cuban Proxy - com.cubanproxy.app"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.dreamxiter.proxy",
+    "indicatorType": "android_package",
+    "value": "com.dreamxiter.proxy",
+    "label": "DreamXiter",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 39,
+        "raw": "DreamXiter — com.dreamxiter.proxy"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 39,
+        "raw": "DreamXiter - com.dreamxiter.proxy"
+      }
+    ]
+  },
+  {
+    "id": "android_package:DreamXiter.ofc",
+    "indicatorType": "android_package",
+    "value": "DreamXiter.ofc",
+    "label": "DreamXiter OFC",
+    "platform": "android",
+    "flags": [
+      "nonstandard_format"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 40,
+        "raw": "DreamXiter OFC — DreamXiter.ofc"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 40,
+        "raw": "DreamXiter OFC - DreamXiter.ofc"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.mdk.ff",
+    "indicatorType": "android_package",
+    "value": "com.mdk.ff",
+    "label": "MDK FF",
+    "platform": "android",
+    "flags": [],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 41,
+        "raw": "MDK FF — com.mdk.ff"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 41,
+        "raw": "MDK FF - com.mdk.ff"
+      }
+    ]
+  },
+  {
+    "id": "android_package:client.by",
+    "indicatorType": "android_package",
+    "value": "client.by",
+    "label": "External",
+    "platform": "android",
+    "flags": [
+      "nonstandard_format"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 42,
+        "raw": "External — client.by"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 42,
+        "raw": "External - client.by"
+      }
+    ]
+  },
+  {
+    "id": "android_package:com.facebook.lite",
+    "indicatorType": "android_package",
+    "value": "com.facebook.lite",
+    "label": "Facebook",
+    "platform": "android",
+    "flags": [
+      "source_warning"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 43,
+        "raw": "Facebook ⚠️ — com.facebook.lite"
+      },
+      {
+        "file": "source_2_ocr_copy.txt",
+        "line": 43,
+        "raw": "Facebook - com.facebook.lite"
+      }
+    ]
+  },
+  {
+    "id": "shell_artifact:u0_a576@localhost",
+    "indicatorType": "shell_artifact",
+    "value": "u0_a576@localhost",
+    "label": "localhost",
+    "platform": "android",
+    "flags": [
+      "unstable_identifier"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 45,
+        "raw": "u0_a576@localhost"
+      }
+    ]
+  },
+  {
+    "id": "shell_artifact:u0_a331@localhost",
+    "indicatorType": "shell_artifact",
+    "value": "u0_a331@localhost",
+    "label": "localhost",
+    "platform": "android",
+    "flags": [
+      "unstable_identifier"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 46,
+        "raw": "u0_a331@localhost"
+      }
+    ]
+  },
+  {
+    "id": "shell_artifact:u0_a316@localhost",
+    "indicatorType": "shell_artifact",
+    "value": "u0_a316@localhost",
+    "label": "Termux",
+    "platform": "android",
+    "flags": [
+      "unstable_identifier"
+    ],
+    "altValues": [],
+    "sources": [
+      {
+        "file": "source_1_android_proxy_table.txt",
+        "line": 47,
+        "raw": "u0_a316@localhost — Termux"
+      }
+    ],
+    "note": "Termux"
+  }
+]
