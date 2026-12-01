@@ -1,0 +1,52 @@
+# Источник 1: «TABELA DE PROXY ANDROID» (вставка пользователя, текст).
+# Служебные Discord-эмодзи вида <a:name:id> убраны, значения package не менялись.
+# TABELA DE PROXY ANDROID
+# PROXIES
+Proxy Free — com.proxy.free
+Netflix — com.netflix.mediaclientxx
+Snow — com.android.system.service.optimizer
+HG Cheats — com.proxyall
+Spotify — com.spotify.musicx
+Nubank Falso — com.nu.roxinho
+Minha Claro MthTeam — com.nvt.cc
+Gringo — io.gringoxp.proxy.garena.freefire
+Google — com.android.sellestw
+Drip — com.dripclient.proxy
+Shopee — com.mycompany.myapp
+Snake IO — com.snakeio
+Snoopy — com.snoopy.proxy
+Bard — com.bard
+Fitcal — com.lucasqueiroz.fitcal
+McDonald’s — com.mcdo.mcdonaldss
+Sx2 Team Ban — com.Sx2.Team.Ban
+MyCompany v32 — com.mycompany.proxyv32
+PRF Cheats — Prf.Cheats
+Cashxiter — com.c4dev.ofc
+PayPal — com.my.newproject7
+ChatGPTX — com.openai.chatgptx
+Caixa — com.sylvaz.app
+Vortex Seller — com.vortex.seller
+Aincrad — com.aincrad.proxy
+Inter — br.com.intermediumx
+Proxy FF — com.proxyff.app
+MthTeam — com.pornhub
+MthTeam App — com.mthteam.app
+Regedit Store — com.proxy.regeditstore
+Calculadora — com.calculadora.calc
+Killuatasty — com.killuatasty
+Android Settings — android.settings.com
+Cuban Proxy — com.cubanproxy.app
+DreamXiter — com.dreamxiter.proxy
+DreamXiter OFC — DreamXiter.ofc
+MDK FF — com.mdk.ff
+External — client.by
+Facebook ⚠️ — com.facebook.lite
+# LOCALHOST / TERMUX
+u0_a576@localhost
+u0_a331@localhost
+u0_a316@localhost — Termux
+# OBSERVAÇÕES
+Compare sempre o package completo.
+Diferenças de letras, números ou pontos podem indicar outro aplicativo.
+localhost sozinho não comprova a existência de um proxy.
+A presença de um package na lista não significa que ele esteja ativo.
