@@ -1,0 +1,43 @@
+# Источник 2: вторая вставка пользователя — текст с признаками OCR (опечатки, лишние пробелы).
+# Нормализованы только переносы строк и слипшиеся строки (одна запись на строку);
+# символы значений не менялись. Дубли целых блоков из вставки схлопнуты.
+# PROXIES
+Proxy Free - com.proxy.tree
+Netflix - com.nettlix.mediaclientxx
+Snow - com.android.system.service.optimizer
+HG Cheats - com.proxyall
+Spotify - com.spotify.musicx
+Nubank Falso - com.nu.roxinho
+Minha Claro MthTeam - com.nvt.cc
+Gringo - io.gringoxp.proxy.garena.freefire
+Google - com.android.sellestw
+Drip - com.dripclient.proxy
+Shopee - com.mycompany.myapp
+Snake IO - com.snakeio
+Snoopy - com.snoopy.proxy
+Bard - com.bard
+Fitcal - com.lucasqueiroz.fitcal
+McDonald's - com.mcdo.mcdonaldss
+Sx2 Team Ban - com.Sx2. Team.Ban
+MyCompany v32 - com.mycompany.proxyv32
+PRF Cheats - Prf.Cheats
+Cashxiter - com.c4dev.ofc
+PayPal - com.my.newproject7
+ChatGPTX - com.openai.chatgptx
+Caixa - com.sylvaz.app
+Vortex Seller - com.vortex.seller
+Aincrad - com.aincrad.proxy
+Inter - br.com.intermediumx
+Proxy FF - com.proxyff.app
+MthTeam - com.mthteam
+MthTeam App - com.mthteam.app
+Regedit Store - com.proxy.regeditstore
+Calculadora - com.calculadora.calc
+Killuatasty - com.killuatasty
+Android Settings - android.settings.com
+Cuban Proxy - com.cubanproxy.app
+DreamXiter - com.dreamxiter.proxy
+DreamXiter OFC - DreamXiter.ofc
+MDK FF - com.mdk.ff
+External - client.by
+Facebook - com.facebook.lite
