@@ -83,6 +83,23 @@ function HomePage({ scan, device, go }: { scan: ScanResult | null; device: { inf
 
 const SAMPLE = JSON.stringify({ platform: 'android', installedApps: [{ packageId: 'com.example.app', installer: 'com.android.vending' }], globalHttpProxy: null, vpnActive: false }, null, 2);
 
+function parseDeviceReport(raw: string) {
+  const input = raw.replace(/^\uFEFF/, '').trim();
+  let parsed: any;
+  try { parsed = JSON.parse(input); } catch {
+    const newline = input.indexOf('\n');
+    if (newline < 0) throw new Error('Некорректный JSON или отчёт Apple');
+    const header = JSON.parse(input.slice(0, newline));
+    const body = JSON.parse(input.slice(newline + 1));
+    parsed = { ...header, ...body };
+  }
+  if (parsed?.platform === 'android' || parsed?.platform === 'ios') return parsed;
+  if (parsed && (parsed.platform === 2 || /iPhone OS|iPadOS/i.test(String(parsed.os_version ?? parsed.osVersion?.train ?? '')))) {
+    return { platform: 'ios' };
+  }
+  throw new Error('Не удалось определить формат устройства');
+}
+
 function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) => void; onDevice: (d: DeviceInfo) => void; result: ScanResult | null }) {
   const [text, setText] = useState(''); const [err, setErr] = useState('');
   const [devs, setDevs] = useState<AdbDevice[] | null>(null); const [consent, setConsent] = useState(false);
@@ -93,7 +110,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
     try { const r = await api.collect(serial, consent); onDevice(r.device); setNotes(r.notes); onResult(r.scan); }
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
-  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { onResult(await api.scan(JSON.parse(text))); } catch (e) { setErr((e as Error).message); } };
+  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { onResult(await api.scan(parseDeviceReport(text))); } catch (e) { setErr((e as Error).message); } };
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Проверка телефона</h1>
@@ -116,7 +133,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
         {notes.map(n => <div key={n} className="text-sm text-orange-300">⚠ {n}</div>)}
       </div>
       {err && <div className="card text-red-300">{err}</div>}
-      <div className="card"><div className="mb-2 text-sm text-slate-400">Ручной режим: данные устройства в формате JSON</div><div className="flex flex-wrap gap-2 mb-3"><label className="file-button">Загрузить JSON<input type="file" accept=".json,application/json" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) { if (f.size > 5*1024*1024) { setErr('Файл слишком большой'); return; } setText(await f.text()); } }}/></label><button onClick={() => setText(SAMPLE)}>Пример JSON</button></div><textarea value={text} onChange={e => setText(e.target.value)} spellCheck={false}
+      <div className="card"><div className="mb-2 text-sm text-slate-400">Ручной режим: Android JSON или аналитика iPhone (.ips, .json, .txt)</div><div className="flex flex-wrap gap-2 mb-3"><label className="file-button">Загрузить аналитику<input type="file" accept=".ips,.json,.txt,application/json,text/plain" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) { if (f.size > 5*1024*1024) { setErr('Файл слишком большой'); return; } setText(await f.text()); } }}/></label><button onClick={() => setText(SAMPLE)}>Пример JSON</button></div><textarea value={text} onChange={e => setText(e.target.value)} spellCheck={false}
         className="h-56 w-full rounded-xl bg-black/40 p-3 font-mono text-xs" />
         <button onClick={run} className="mt-3 rounded-xl bg-indigo-600 px-5 py-2 font-semibold hover:bg-indigo-500">Запустить анализ</button>
       </div>
