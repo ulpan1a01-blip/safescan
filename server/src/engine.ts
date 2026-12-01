@@ -32,6 +32,7 @@ function buildChecks(s: DeviceSnapshot): CheckStatus[] {
 }
 
 export function detect(signatures: Signature[], snapshot: DeviceSnapshot, now = new Date()): ScanResult {
+  if (snapshot.platform === 'ios') return detectIOS(signatures, snapshot, now);
   const checks = buildChecks(snapshot);
   const coverage = {
     percent: Math.round((checks.filter(c => c.available).length / checks.length) * 100),
@@ -110,4 +111,28 @@ export function detect(signatures: Signature[], snapshot: DeviceSnapshot, now = 
       ? { level: levelFor(score), score, breakdown }
       : { level: null, score: 0, breakdown: ['Совпадений со списком не найдено (это не гарантия отсутствия читов)'] },
   };
+}
+
+function detectIOS(signatures: Signature[], snapshot: DeviceSnapshot, now: Date): ScanResult {
+  const evidence = (snapshot as DeviceSnapshot & { iosEvidence?: unknown }).iosEvidence;
+  const rows = Array.isArray(evidence) ? evidence.slice(0, 5000).filter(x => x && typeof x.value === 'string' && x.value.length <= 2048 && typeof x.path === 'string' && x.path.length <= 300) : [];
+  const types = ['domain', 'ipv4', 'url', 'sha256'] as const;
+  const normalize = (t: string, v: string) => t === 'domain' || t === 'sha256' ? v.toLowerCase() : v;
+  const findings: Finding[] = [];
+  const seen = new Set<string>();
+  const checks: CheckStatus[] = types.map(t => {
+    const candidates = signatures.filter(s => s.platform === 'any' && s.indicatorType === t && s.sources.length > 0);
+    const values = rows.filter(x => x.type === t);
+    const index = new Map(candidates.map(s => [normalize(t,s.value),s]));
+    for (const row of values) {
+      const sig = index.get(normalize(t,row.value));
+      if (!sig || seen.has(sig.id)) continue;
+      seen.add(sig.id);
+      findings.push({signatureId:sig.id,signatureLabel:sig.label,indicatorType:sig.indicatorType,source:sig.sources[0].file+':'+sig.sources[0].line,foundValue:row.value,location:row.path,detectedAt:now.toISOString(),method:'Точное совпадение индикатора в отчёте iOS',confidence:'low',explanation:'Совпадение с имеющимся списком; независимая проверка сигнатуры и контекста обязательна. Не доказательство использования читов.',corroboration:[]});
+    }
+    const available = candidates.length > 0 && values.length > 0;
+    return {id:'ios_'+t,title:'iOS: '+t,available,reason:available ? undefined : candidates.length === 0 ? 'Нет применимых сигнатур в базе' : 'В отчёте нет соответствующих данных'};
+  });
+  checks.push({id:'ios_inventory',title:'Полный список приложений и сетевые настройки',available:false,reason:'Отчёт о сбое не содержит полной информации об устройстве'});
+  return {verdict:findings.length?'matches_found':checks.some(c=>c.available)?'no_matches':'insufficient_data',findings,deviceSignals:['Проверяются только явно присутствующие индикаторы; результат не является оценкой всего устройства.'],coverage:{percent:Math.round(100*checks.filter(c=>c.available).length/checks.length),checks},risk:{level:null,score:0,breakdown:['Риск не вычисляется: независимая верификация сигнатур iOS отсутствует.']}};
 }
