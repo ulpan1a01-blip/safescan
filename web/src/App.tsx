@@ -83,6 +83,27 @@ function HomePage({ scan, device, go }: { scan: ScanResult | null; device: { inf
 
 const SAMPLE = JSON.stringify({ platform: 'android', installedApps: [{ packageId: 'com.example.app', installer: 'com.android.vending' }], globalHttpProxy: null, vpnActive: false }, null, 2);
 
+
+function iosEvidence(report: any) {
+  const out: {type:string;value:string;path:string}[] = [];
+  const walk = (v: any, path: string, depth: number) => {
+    if (depth > 30 || out.length >= 5000 || path.length > 300) return;
+    if (typeof v === 'string' && v.length <= 2048) {
+      const key = path.split('.').pop() ?? '';
+      let type = '';
+      if (/^(domain|hostname|host|remoteHost|serverName)$/i.test(key) && /^(?:[a-z0-9-]+\.)+[a-z]{2,63}$/i.test(v)) type = 'domain';
+      else if (/^(ip|remoteAddress|remoteIP|serverIP|host)$/i.test(key) && /^\d{1,3}(\.\d{1,3}){3}$/.test(v) && v.split('.').every(x=>Number(x)<=255)) type = 'ipv4';
+      else if (/^(url|requestURL|remoteURL)$/i.test(key) && /^https?:\/\//i.test(v)) type = 'url';
+      else if (/^sha256$/i.test(key) && /^[a-f0-9]{64}$/i.test(v)) type = 'sha256';
+      if (type) out.push({type,value:v,path});
+    } else if (v && typeof v === 'object') {
+      for (const [k,x] of Object.entries(v)) walk(x,path+'.'+k,depth+1);
+    }
+  };
+  walk(report,'report',0);
+  return out;
+}
+
 function parseDeviceReport(raw: string) {
   const input = raw.replace(/^\uFEFF/, '').trim();
   let parsed: any;
@@ -93,9 +114,9 @@ function parseDeviceReport(raw: string) {
     const body = JSON.parse(input.slice(newline + 1));
     parsed = { ...header, ...body };
   }
-  if (parsed?.platform === 'android' || parsed?.platform === 'ios') return parsed;
-  if (parsed && (parsed.platform === 2 || /iPhone OS|iPadOS/i.test(String(parsed.os_version ?? parsed.osVersion?.train ?? '')))) {
-    return { platform: 'ios', analyticsSummary: [
+  if (parsed?.platform === 'android') return parsed;
+  if (parsed && (parsed.platform === 'ios' || parsed.platform === 2 || /iPhone OS|iPadOS/i.test(String(parsed.os_version ?? parsed.osVersion?.train ?? '')))) {
+    return { platform: 'ios', iosEvidence: iosEvidence(parsed), analyticsSummary: [
       ['Процесс', parsed.procName ?? parsed.app_name],
       ['Версия ОС', parsed.os_version ?? parsed.osVersion?.train],
       ['Модель', parsed.modelCode],
@@ -119,7 +140,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
     try { const r = await api.collect(serial, consent); onDevice(r.device); setNotes(r.notes); onResult(r.scan); }
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
-  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { setIosSummary([]); const report = parseDeviceReport(text); if (report.analyticsSummary) { setIosSummary(report.analyticsSummary); onResult(await api.scan({ platform: 'ios' })); } else { onResult(await api.scan(report)); } } catch (e) { setErr((e as Error).message); } };
+  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { setIosSummary([]); const report = parseDeviceReport(text); if (report.analyticsSummary) { setIosSummary(report.analyticsSummary); onResult(await api.scan({ platform: 'ios', iosEvidence: report.iosEvidence })); } else { onResult(await api.scan(report)); } } catch (e) { setErr((e as Error).message); } };
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Проверка телефона</h1>
@@ -146,7 +167,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
         className="h-56 w-full rounded-xl bg-black/40 p-3 font-mono text-xs" />
         <button onClick={run} className="mt-3 rounded-xl bg-indigo-600 px-5 py-2 font-semibold hover:bg-indigo-500">Запустить анализ</button>
       </div>
-      {iosSummary.length > 0 && <div className="card space-y-2"><div className="font-semibold">Диагностика iPhone — сведения из отчёта</div>{iosSummary.map(line => <div key={line} className="text-sm break-all">{line}</div>)}<p className="text-xs text-slate-400">Системный сбой не доказывает использование читов. Сведения извлечены локально; проверка сигнатур iOS недоступна.</p></div>}{result && <Result r={result} />}
+      {iosSummary.length > 0 && <div className="card space-y-2"><div className="font-semibold">Диагностика iPhone — сведения из отчёта</div>{iosSummary.map(line => <div key={line} className="text-sm break-all">{line}</div>)}<p className="text-xs text-slate-400">Системный сбой не доказывает использование читов. Сведения извлечены локально; на сервер отправляются только выделенные индикаторы для сопоставления.</p></div>}{result && <Result r={result} />}
     </div>
   );
 }
