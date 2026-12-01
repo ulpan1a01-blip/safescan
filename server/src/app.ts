@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 // Express-обвязка. Логика — в handlers.ts (покрыта тестами). Запуск: npm run dev
 import express from 'express';
@@ -14,6 +15,32 @@ if (signatureStats(db).total === 0 && existsSync(seed)) upsertSignatures(db, JSO
 
 const h = createHandlers(db, { audit: createAudit(fileURLToPath(new URL('../../data/audit.log', import.meta.url))) });
 const app = express();
+
+const login = process.env.SAFESCAN_USER;
+const password = process.env.SAFESCAN_PASSWORD;
+if (process.env.RENDER && (!login || !password || password.length < 16)) {
+  throw new Error('Configure SAFESCAN_USER and SAFESCAN_PASSWORD (at least 16 characters)');
+}
+if (login && password) {
+  const digest = (v: string) => createHash('sha256').update(v).digest();
+  const expected = digest(login + ':' + password);
+  app.use((req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const header = req.get('authorization') ?? '';
+    const supplied = header.startsWith('Basic ') ? Buffer.from(header.slice(6), 'base64').toString('utf8') : '';
+    if (!timingSafeEqual(digest(supplied), expected)) {
+      res.setHeader('WWW-Authenticate', 'Basic realm="SafeScan", charset="UTF-8"');
+      res.status(401).send('Authentication required');
+      return;
+    }
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.get('sec-fetch-site') === 'cross-site') {
+      res.status(403).send('Cross-site request denied');
+      return;
+    }
+    next();
+  });
+}
+
 const wrap = (fn: (req: express.Request) => unknown): express.RequestHandler => async (req, res) => {
   try { res.json(await fn(req)); }
   catch (e) { const st = e instanceof HttpError ? e.status : 500; res.status(st).json({ error: (e as Error).message }); }
