@@ -95,13 +95,22 @@ function parseDeviceReport(raw: string) {
   }
   if (parsed?.platform === 'android' || parsed?.platform === 'ios') return parsed;
   if (parsed && (parsed.platform === 2 || /iPhone OS|iPadOS/i.test(String(parsed.os_version ?? parsed.osVersion?.train ?? '')))) {
-    return { platform: 'ios' };
+    return { platform: 'ios', analyticsSummary: [
+      ['Процесс', parsed.procName ?? parsed.app_name],
+      ['Версия ОС', parsed.os_version ?? parsed.osVersion?.train],
+      ['Модель', parsed.modelCode],
+      ['Bundle ID', parsed.bundleInfo?.CFBundleIdentifier ?? parsed.bundleID],
+      ['Тип исключения', parsed.exception?.type],
+      ['Причина завершения', parsed.termination?.indicator],
+      ['Подсистема сбоя', parsed.os_fault?.subsystem],
+      ['roots_installed (значение отчёта, не доказательство jailbreak)', parsed.roots_installed],
+    ].filter(([,v]) => typeof v === 'string' || typeof v === 'number').map(([k,v]) => String(k) + ': ' + String(v).slice(0,300)) };
   }
   throw new Error('Не удалось определить формат устройства');
 }
 
 function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) => void; onDevice: (d: DeviceInfo) => void; result: ScanResult | null }) {
-  const [text, setText] = useState(''); const [err, setErr] = useState('');
+  const [text, setText] = useState(''); const [err, setErr] = useState(''); const [iosSummary, setIosSummary] = useState<string[]>([]);
   const [devs, setDevs] = useState<AdbDevice[] | null>(null); const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false); const [notes, setNotes] = useState<string[]>([]);
   const find = async () => { setErr(''); try { setDevs(await api.devices()); } catch (e) { setErr((e as Error).message); } };
@@ -110,7 +119,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
     try { const r = await api.collect(serial, consent); onDevice(r.device); setNotes(r.notes); onResult(r.scan); }
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
-  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { onResult(await api.scan(parseDeviceReport(text))); } catch (e) { setErr((e as Error).message); } };
+  const run = async () => { if (!consent) { setErr('Подтвердите согласие владельца устройства.'); return; } setErr(''); try { setIosSummary([]); const report = parseDeviceReport(text); if (report.analyticsSummary) { setIosSummary(report.analyticsSummary); onResult(await api.scan({ platform: 'ios' })); } else { onResult(await api.scan(report)); } } catch (e) { setErr((e as Error).message); } };
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Проверка телефона</h1>
@@ -137,7 +146,7 @@ function ScanPage({ onResult, onDevice, result }: { onResult: (r: ScanResult) =>
         className="h-56 w-full rounded-xl bg-black/40 p-3 font-mono text-xs" />
         <button onClick={run} className="mt-3 rounded-xl bg-indigo-600 px-5 py-2 font-semibold hover:bg-indigo-500">Запустить анализ</button>
       </div>
-      {result && <Result r={result} />}
+      {iosSummary.length > 0 && <div className="card space-y-2"><div className="font-semibold">Диагностика iPhone — сведения из отчёта</div>{iosSummary.map(line => <div key={line} className="text-sm break-all">{line}</div>)}<p className="text-xs text-slate-400">Системный сбой не доказывает использование читов. Сведения извлечены локально; проверка сигнатур iOS недоступна.</p></div>}{result && <Result r={result} />}
     </div>
   );
 }
